@@ -25,16 +25,24 @@ public abstract class MinecraftServerMixin {
             String generatorOptions,
             CallbackInfo ci
     ) {
+        MinecraftServer server = (MinecraftServer) (Object) this;
         ServerSpawnConfig config = ServerSpawnConfig.getInstance();
         config.load(this.getDataDirectory());
         if (config.isEnabled()) {
             ServerSpawnHelper.syncOverworldSpawn(
-                    (MinecraftServer) (Object) this,
+                    server,
                     config.getX(),
                     config.getY(),
                     config.getZ(),
                     false
             );
+            server.logInfo(String.format(
+                    java.util.Locale.ROOT,
+                    "[ServerSpawn] Loaded! Hardcore Spawn disabled. Global spawn: X=%.2f, Y=%.2f, Z=%.2f (override-bed=%s)",
+                    config.getX(), config.getY(), config.getZ(), config.isOverrideBed()
+            ));
+        } else {
+            server.logInfo("[ServerSpawn] Loaded! Hardcore Spawn disabled. Use 'setspawn <ten_nguoi_choi>' or 'setspawn <x> <y> <z>' to set global spawn.");
         }
     }
 }
