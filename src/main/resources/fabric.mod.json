@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "serverspawn",
+  "version": "${version}",
+  "name": "BTW Server Spawn",
+  "description": "Server-side only mod for BTW CE 3.1.1 that disables Hardcore Spawn and adds a console/OP setspawn command for a shared persistent server spawn point.",
+  "authors": [
+    "ServerSpawn"
+  ],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "server": [
+      "com.serverspawn.ServerSpawnMod"
+    ]
+  },
+  "mixins": [
+    "serverspawn.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.6.4",
+    "btw": ">=3.1.0",
+    "java": ">=17"
+  }
+}

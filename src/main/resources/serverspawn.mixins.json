@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.serverspawn.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "serverspawn-refmap.json",
+  "server": [
+    "HardcoreSpawnUtilsMixin",
+    "MinecraftServerMixin",
+    "ServerCommandManagerMixin",
+    "ServerConfigurationManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

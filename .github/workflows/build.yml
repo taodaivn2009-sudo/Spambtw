@@ -1,0 +1,38 @@
+name: Build BTW CE 3.1.1 ServerSpawn Mod
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build mod with Gradle
+        run: ./gradlew build
+
+      - name: Upload remapped mod JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: serverspawn-btw-3.1.1-server
+          path: |
+            build/libs/*.jar
+            !build/libs/*-dev.jar
+            !build/libs/*-sources.jar
+          if-no-files-found: error

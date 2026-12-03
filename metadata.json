@@ -1,0 +1,6 @@
+{
+  "name": "BTW CE 3.1.1 ServerSpawn Mod",
+  "description": "Server-side only Legacy Fabric 1.6.4 mod for Better Than Wolves: Community Edition 3.1.1 disabling Hardcore Spawn and adding a console/OP setspawn command.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
